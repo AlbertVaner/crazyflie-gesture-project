@@ -1,0 +1,74 @@
+import time
+from crazyflie_python_commands_mod import (
+    connect,
+    disconnect,
+    detect_flow_deck,
+    takeoff,
+    land,
+    get_pose
+)
+
+# Cambia este URI por el de tu dron
+URI = "radio://0/80/2M/E7E7E7E7E4"
+
+# Altura conservadora para prueba inicial
+HOVER_HEIGHT = 0.3      # metros
+TAKEOFF_TIME = 2.0      # segundos
+HOVER_TIME = 5.0        # segundos
+LAND_TIME = 3.0         # segundos
+
+scf = None
+
+try:
+    print("Conectando al Crazyflie...")
+    scf = connect(URI)
+
+    if scf is None:
+        raise RuntimeError("No se pudo conectar al Crazyflie.")
+
+    print("Verificando Flow Deck...")
+    flow_ok = detect_flow_deck(scf)
+
+    if flow_ok != 1:
+        raise RuntimeError("Flow Deck no detectado. No se realizará el vuelo por seguridad.")
+
+    print("Esperando estabilización inicial...")
+    time.sleep(2.0)
+
+    print(f"Despegando a {HOVER_HEIGHT} m...")
+    takeoff(scf, height=HOVER_HEIGHT, duration=TAKEOFF_TIME)
+
+    print(f"Manteniendo vuelo estable durante {HOVER_TIME} s...")
+    start_time = time.time()
+
+    while time.time() - start_time < HOVER_TIME:
+        pose = get_pose(scf)
+        print(
+            f"x={pose[0]:.2f} m, "
+            f"y={pose[1]:.2f} m, "
+            f"z={pose[2]:.2f} m, "
+            f"roll={pose[3]:.2f}, "
+            f"pitch={pose[4]:.2f}, "
+            f"yaw={pose[5]:.2f}"
+        )
+        time.sleep(0.2)
+
+    print("Aterrizando...")
+    land(scf, height=0.0, duration=LAND_TIME)
+
+except KeyboardInterrupt:
+    print("\nInterrumpido por el usuario. Aterrizando por seguridad...")
+    if scf is not None:
+        land(scf, height=0.0, duration=LAND_TIME)
+
+except Exception as e:
+    print(f"ERROR: {e}")
+    print("Intentando aterrizar por seguridad...")
+    if scf is not None:
+        land(scf, height=0.0, duration=LAND_TIME)
+
+finally:
+    print("Desconectando...")
+    if scf is not None:
+        disconnect(scf)
+    print("Programa terminado.")

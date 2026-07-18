@@ -1,0 +1,12 @@
+# Dependencias comunes del proyecto
+cflib
+matplotlib
+numpy
+paho-mqtt
+
+# Visión por computadora
+mediapipe==0.10.14
+opencv-python
+pandas
+scikit-learn
+scipy

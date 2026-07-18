@@ -1,0 +1,31 @@
+Resultado Propeller Test Crazyflie
+Fecha: 2026-05-23 09:03:41
+URI: radio://0/80/2M/E7E7E7E7E4
+==================================================
+
+HEALTH: Acc noise floor varian
+ce X+Y:0.003870, (Z:0.002807)
+HEALTH: Motor M1 variance X+Y:
+3.68 (Z:1.77), voltage sag:0.
+83
+HEALTH: Motor M2 variance X+Y:
+7.34 (Z:3.35), voltage sag:0.
+84
+HEALTH: Motor M3 variance X+Y:
+7.12 (Z:3.63), voltage sag:0.
+84
+HEALTH: Motor M4 variance X+Y:
+1.36 (Z:0.85), voltage sag:0.
+83
+HEALTH: Propeller test on M1.
+No threshold set. measured: 3.
+68
+HEALTH: Propeller test on M2.
+No threshold set. measured: 7.
+34
+HEALTH: Propeller test on M3.
+No threshold set. measured: 7.
+12
+HEALTH: Propeller test on M4.
+No threshold set. measured: 1.
+36

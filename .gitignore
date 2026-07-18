@@ -1,0 +1,36 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Datos y registros generados
+cache/
+*.log
+vision_campu/data/*.csv
+!vision_campu/data/.gitkeep
+
+# Secretos/configuración local
+.env
+.env.*
+!.env.example
+
+# Paquetes y respaldos
+*.rar
+*.zip
+*.7z
